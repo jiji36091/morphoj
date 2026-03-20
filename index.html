@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>MORPHO | Гармония тела и духа</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* =================================== */
+        /* ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ - СЛЕВА */
+        /* =================================== */
+        
+        .profile-header {
+            position: fixed;
+            top: 70px;  /* Чуть ниже шапки */
+            left: 30px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: rgba(8, 16, 24, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            padding: 5px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .profile-header:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.4);
+            background: rgba(8, 16, 24, 0.9);
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, #3a4f6b, #5d7b9c);
+            border-radius: 52px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .profile-header:hover::before {
+            opacity: 0.5;
+        }
+
+        .profile-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #5d7b9c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #000000;
+            transition: all 0.3s ease;
+        }
+
+        .profile-header:hover .profile-avatar {
+            background: #ffffff;
+            color: #5d7b9c;
+            transform: scale(1.1);
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .profile-header:hover .profile-name {
+            color: #5d7b9c;
+        }
+
+        .profile-time {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.55rem;
+            color: #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .profile-header:hover .profile-time {
+            color: #ffffff;
+        }
+
+        /* =================================== */
+        /* ПРЕМИУМ БЕЙДЖ - СЛЕВА ПОД ПРОФИЛЕМ */
+        /* =================================== */
+        
+        .premium-badge {
+            position: fixed;
+            top: 130px;  /* Еще ниже, под профилем */
+            left: 30px;
+            z-index: 1000;
+            background: rgba(93, 123, 156, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid #5d7b9c;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #5d7b9c;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .premium-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .premium-badge:hover::before {
+            left: 100%;
+        }
+
+        .premium-badge:hover {
+            background: #5d7b9c;
+            color: #000000;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.6);
+            border-color: #ffffff;
+        }
+
+        .premium-badge::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, #ffffff, #5d7b9c);
+            border-radius: 52px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .premium-badge:hover::after {
+            opacity: 0.5;
+        }
+
+        /* =================================== */
+        /* НАВИГАЦИЯ */
+        /* =================================== */
+        
+        header {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 500;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .logo span {
+            color: #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .logo:hover span {
+            color: #ffffff;
+            text-shadow: 0 0 20px #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #5d7b9c, #ffffff);
+            transition: left 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            left: 0;
+        }
+
+        nav ul li a:hover {
+            color: #5d7b9c;
+            text-shadow: 0 0 15px #5d7b9c;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(8, 16, 24, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 200px;
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            z-index: 1000;
+            animation: dropdownFade 0.3s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 15px;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(93, 123, 156, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .dropdown-content a:hover::before {
+            left: 100%;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(93, 123, 156, 0.2);
+            color: #5d7b9c;
+            padding-left: 20px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Контент */
+        .content {
+            position: relative;
+            z-index: 1;
+            margin-top: 80px;
+            width: 100%;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .section-1 {
+            background: transparent;
+        }
+
+        .section-2 {
+            background: linear-gradient(180deg, transparent, #030c14 20%);
+            min-height: auto;
+            padding: 4rem 1rem;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+            cursor: default;
+        }
+
+        .big-logo {
+            font-size: clamp(2.5rem, 10vw, 7rem);
+            font-weight: 700;
+            letter-spacing: clamp(3px, 2vw, 15px);
+            text-transform: uppercase;
+            display: flex;
+            gap: clamp(2px, 1vw, 10px);
+            flex-wrap: wrap;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .letter {
+            display: inline-block;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 0 0 20px rgba(93, 123, 156, 0.3);
+            cursor: default;
+        }
+
+        .letter.white {
+            color: #ffffff;
+        }
+
+        .letter.blue {
+            color: #5d7b9c;
+            text-shadow: 0 0 30px rgba(93, 123, 156, 0.6);
+        }
+
+        .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(93, 123, 156, 0.3) 0%, transparent 70%);
+            filter: blur(30px);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-wrapper:hover .glow {
+            opacity: 1;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.6rem, 2vw, 1rem);
+            letter-spacing: clamp(2px, 1.5vw, 8px);
+            text-transform: uppercase;
+            color: #5d7b9c;
+            margin-top: 0.8rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .subtitle:hover {
+            text-shadow: 0 0 20px #5d7b9c;
+            letter-spacing: clamp(3px, 2vw, 10px);
+        }
+
+        .start-btn {
+            margin-top: 2rem;
+            padding: 12px clamp(20px, 5vw, 50px);
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            letter-spacing: clamp(2px, 1vw, 6px);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: #5d7b9c;
+            transition: transform 0.5s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .start-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .start-btn:hover {
+            color: #000000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(93, 123, 156, 0.6);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        .scroll-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #5d7b9c;
+        }
+
+        .scroll-arrow {
+            width: 25px;
+            height: 40px;
+            border: 2px solid #5d7b9c;
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover .scroll-arrow {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .scroll-arrow::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #5d7b9c;
+            border-radius: 50%;
+            animation: scrollBounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover .scroll-arrow::before {
+            background: #ffffff;
+            box-shadow: 0 0 15px #ffffff;
+        }
+
+        @keyframes scrollBounce {
+            0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(15px); opacity: 0.5; }
+            100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: clamp(2rem, 4vw, 4rem);
+            font-weight: 600;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: clamp(2px, 1vw, 4px);
+            color: #ffffff;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .section-title:hover {
+            text-shadow: 0 0 30px #5d7b9c;
+        }
+
+        .section-title span {
+            color: #5d7b9c;
+            display: block;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            margin-top: 0.5rem;
+            letter-spacing: clamp(2px, 1.5vw, 6px);
+            font-weight: 300;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .section-title:hover span {
+            color: #ffffff;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: clamp(15px, 2vw, 30px);
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(8, 16, 24, 0.9);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: clamp(1.5rem, 3vw, 3rem) clamp(1.2rem, 2vw, 2rem);
+            text-align: left;
+            cursor: pointer;
+            text-decoration: none;
+            color: #ffffff;
+            display: block;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(93, 123, 156, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, transparent, #5d7b9c);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::after {
+            opacity: 0.3;
+        }
+
+        .card:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(93, 123, 156, 0.3);
+        }
+
+        .card-number {
+            font-size: 0.8rem;
+            color: rgba(93, 123, 156, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-number {
+            color: #5d7b9c;
+            letter-spacing: 4px;
+        }
+
+        .card h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            line-height: 1.2;
+        }
+
+        .card:hover h3 {
+            color: #5d7b9c;
+            text-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .card-description {
+            font-family: 'Montserrat', sans-serif;
+            color: #9aabbb;
+            line-height: 1.5;
+            font-size: 0.85rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-description {
+            color: #c0d0e0;
+        }
+
+        .card-line {
+            width: 40px;
+            height: 1px;
+            background: #5d7b9c;
+            margin-top: 1.5rem;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-line {
+            width: 80px;
+            opacity: 1;
+            box-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .footer {
+            font-family: 'Montserrat', sans-serif;
+            color: #2a4a6a;
+            font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(93, 123, 156, 0.2);
+            background: #000000;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .footer:hover {
+            color: #5d7b9c;
+            border-top-color: #5d7b9c;
+        }
+
+        .contact-phone {
+            margin-top: 0.5rem;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .contact-phone a {
+            color: #5d7b9c;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-phone a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 20px #5d7b9c;
+        }
+
+        /* =================================== */
+        /* МОДАЛЬНОЕ ОКНО PREMIUM */
+        /* =================================== */
+        
+        .premium-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .premium-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .premium-modal-content {
+            max-width: 1200px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            animation: premiumModalFadeIn 0.4s ease;
+        }
+
+        @keyframes premiumModalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .premium-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(93, 123, 156, 0.2);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #5d7b9c;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .premium-modal-close:hover {
+            background: #5d7b9c;
+            color: #000000;
+            transform: rotate(90deg);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.5);
+        }
+
+        .premium-modal-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .premium-modal-title span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .premium-modal-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 0.8rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 2rem 0;
+        }
+
+        .pricing-card {
+            background: rgba(8, 16, 24, 0.6);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(93, 123, 156, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .pricing-card:hover::before {
+            left: 100%;
+        }
+
+        .pricing-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, transparent, #5d7b9c);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .pricing-card:hover::after {
+            opacity: 0.3;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #5d7b9c;
+            box-shadow: 0 15px 30px rgba(93, 123, 156, 0.3);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #5d7b9c;
+            background: rgba(93, 123, 156, 0.1);
+            transform: scale(1.02);
+            z-index: 2;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.04) translateY(-5px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: #5d7b9c;
+            color: #000000;
+            padding: 5px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            transform: rotate(45deg);
+            font-weight: 600;
+        }
+
+        .pricing-card.popular .pricing-badge {
+            background: #ffffff;
+            color: #5d7b9c;
+        }
+
+        .pricing-price {
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            font-weight: 700;
+            color: #5d7b9c;
+            margin: 1rem 0 0.3rem;
+            font-family: 'Cormorant Garamond', serif;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-price {
+            color: #ffffff;
+            text-shadow: 0 0 30px #5d7b9c;
+        }
+
+        .pricing-period {
+            font-family: 'Montserrat', sans-serif;
+            color: #808080;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-features li {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.75rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-features li {
+            color: #c0d0e0;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-save {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 1px solid #5d7b9c;
+            color: #5d7b9c;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+
+        .telegram-payment {
+            margin-top: 2rem;
+            padding: 2rem 1.5rem;
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .telegram-payment-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .telegram-payment-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 50px;
+        }
+
+        .telegram-payment-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: #5d7b9c;
+            transition: transform 0.5s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .telegram-payment-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .telegram-payment-btn:hover {
+            color: #000000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.6);
+        }
+
+        .telegram-payment-btn svg {
+            fill: currentColor;
+            transition: all 0.3s ease;
+            width: 18px;
+            height: 18px;
+        }
+
+        .telegram-payment-btn:hover svg {
+            transform: scale(1.2);
+        }
+
+        .telegram-payment-hint {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            opacity: 0.7;
+        }
+
+        /* =================================== */
+        /* МОДАЛЬНОЕ ОКНО ПРОФИЛЯ */
+        /* =================================== */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(8, 16, 24, 0.95);
+            border: 1px solid #5d7b9c;
+            padding: 2rem 1.5rem;
+            max-width: 90%;
+            width: 380px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #5d7b9c;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .modal h2 span {
+            color: #5d7b9c;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #5d7b9c;
+            box-shadow: 0 0 20px rgba(93, 123, 156, 0.3);
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: #5d7b9c;
+            transition: transform 0.5s ease;
+            z-index: -1;
+        }
+
+        .modal-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .modal-btn:hover {
+            color: #000000;
+        }
+
+        .modal-switch {
+            text-align: center;
+            margin-top: 1rem;
+            color: #808080;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .modal-switch span {
+            color: #5d7b9c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-switch span:hover {
+            color: #ffffff;
+            text-shadow: 0 0 15px #5d7b9c;
+        }
+
+        /* Адаптация для разных устройств */
+        @media (min-width: 768px) {
+            .profile-header {
+                top: 80px;  /* Чуть ниже на планшетах */
+                left: 30px;
+                padding: 8px 20px;
+                gap: 15px;
+            }
+            
+            .profile-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+            
+            .profile-name {
+                font-size: 0.85rem;
+            }
+            
+            .profile-time {
+                font-size: 0.65rem;
+            }
+            
+            .premium-badge {
+                top: 140px;  /* Под профилем */
+                left: 30px;
+                padding: 8px 20px;
+                font-size: 0.8rem;
+            }
+            
+            nav ul {
+                gap: 30px;
+            }
+            
+            nav ul li a {
+                font-size: 0.85rem;
+            }
+            
+            .dropdown-content {
+                min-width: 250px;
+            }
+            
+            .dropdown-content a {
+                font-size: 0.8rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-header {
+                top: 70px;
+                left: 15px;
+                padding: 4px 10px;
+            }
+            
+            .profile-avatar {
+                width: 24px;
+                height: 24px;
+                font-size: 0.7rem;
+            }
+            
+            .profile-name {
+                font-size: 0.65rem;
+            }
+            
+            .profile-time {
+                font-size: 0.5rem;
+            }
+            
+            .premium-badge {
+                top: 125px;
+                left: 15px;
+                padding: 4px 10px;
+                font-size: 0.6rem;
+            }
+            
+            nav ul {
+                gap: 8px;
+            }
+            
+            nav ul li a {
+                font-size: 0.6rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .section {
+                padding: 2rem 0.8rem;
+            }
+            
+            .card {
+                padding: 1.2rem;
+            }
+            
+            .card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .card-description {
+                font-size: 0.75rem;
+            }
+            
+            .premium-modal-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .profile-header {
+                top: 65px;
+                left: 10px;
+                padding: 3px 8px;
+            }
+            
+            .premium-badge {
+                top: 115px;
+                left: 10px;
+                font-size: 0.5rem;
+                padding: 3px 8px;
+            }
+            
+            .logo {
+                font-size: 1rem;
+            }
+            
+            nav ul li a {
+                font-size: 0.5rem;
+            }
+            
+            .big-logo {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <!-- ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ -->
+    <div class="profile-header" id="profileHeader" onclick="openProfileModal()">
+        <div class="profile-avatar" id="profileAvatar">Г</div>
+        <div class="profile-info">
+            <span class="profile-name" id="profileName">Гость</span>
+            <span class="profile-time" id="profileTime">на сайте 0 мин</span>
+        </div>
+    </div>
+
+    <!-- ПРЕМИУМ БЕЙДЖ -->
+    <div class="premium-badge" onclick="openPremiumModal()">
+        MORPHO PREMIUM
+    </div>
+
+    <!-- ШАПКА С НАВИГАЦИЕЙ -->
+    <header>
+        <div class="header-container">
+            <div class="logo">MOR<span>PHO</span></div>
+            <nav>
+                <ul>
+                    <li class="dropdown">
+                        <a href="#">Калькуляторы</a>
+                        <div class="dropdown-content">
+                            <a href="tools/bmi-calculator.html">Калькулятор ИМТ</a>
+                            <a href="tools/metabolic-age.html">Метаболический возраст</a>
+                            <a href="tools/water-balance.html">Водный баланс</a>
+                            <a href="tools/sleep-calculator.html">Калькулятор сна</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="content">
+        <!-- Первая секция с логотипом -->
+        <section class="section section-1">
+            <div class="logo-wrapper">
+                <div class="big-logo" id="logo">
+                    <span class="letter white">M</span>
+                    <span class="letter white">O</span>
+                    <span class="letter white">R</span>
+                    <span class="letter blue">P</span>
+                    <span class="letter blue">H</span>
+                    <span class="letter blue">O</span>
+                </div>
+                <div class="glow"></div>
+            </div>
+            
+            <div class="subtitle">ГАРМОНИЯ ТЕЛА И ДУХА</div>
+            <button class="start-btn" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Погрузиться</button>
+            
+            <div class="scroll-indicator">
+                <span class="scroll-text">Листайте вниз</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+        
+        <!-- Вторая секция с карточками -->
+        <section class="section section-2" id="about">
+            <h2 class="section-title">
+                Области познания
+                <span>Выберите путь</span>
+            </h2>
+            
+            <div class="cards-grid">
+                <a href="pages/gormony.html" class="card">
+                    <div class="card-number">01</div>
+                    <h3>Гормоны</h3>
+                    <div class="card-description">Химия нашего тела. Влияние эндокринной системы на эмоции, поведение и физическое состояние.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/son.html" class="card">
+                    <div class="card-number">02</div>
+                    <h3>Сон</h3>
+                    <div class="card-description">Треть жизни, определяющая оставшиеся две трети. Циркадные ритмы и восстановление.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/psihika.html" class="card">
+                    <div class="card-number">03</div>
+                    <h3>Психика</h3>
+                    <div class="card-description">Глубины сознания и подсознания. Защитные механизмы и рост личности.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/refleksiya.html" class="card">
+                    <div class="card-number">04</div>
+                    <h3>Рефлексия</h3>
+                    <div class="card-description">Искусство самонаблюдения. Понимание своих мыслей, чувств и поступков.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/proshloe.html" class="card">
+                    <div class="card-number">05</div>
+                    <h3>Прошлое</h3>
+                    <div class="card-description">Как воспоминания формируют настоящее. Работа с травмами и опытом.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/pitanie.html" class="card">
+                    <div class="card-number">06</div>
+                    <h3>Питание</h3>
+                    <div class="card-description">Топливо для тела и ума. Влияние продуктов на настроение и здоровье.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/genetika.html" class="card">
+                    <div class="card-number">07</div>
+                    <h3>Генетика</h3>
+                    <div class="card-description">Код жизни. Предрасположенности и потенциал, заложенный природой.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/rost.html" class="card">
+                    <div class="card-number">08</div>
+                    <h3>Рост</h3>
+                    <div class="card-description">Личностное развитие. Выход из зоны комфорта и реализация потенциала.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/vitaminy.html" class="card">
+                    <div class="card-number">09</div>
+                    <h3>Витамины</h3>
+                    <div class="card-description">Микронутриенты, управляющие жизнью. Дефициты и их последствия.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/moral.html" class="card">
+                    <div class="card-number">10</div>
+                    <h3>Мораль</h3>
+                    <div class="card-description">Внутренний компас. Этические дилеммы и нравственный выбор.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/filosofiya.html" class="card">
+                    <div class="card-number">11</div>
+                    <h3>Философия</h3>
+                    <div class="card-description">Поиск смыслов. Главные вопросы существования и пути к мудрости.</div>
+                    <div class="card-line"></div>
+                </a>
+                
+                <a href="pages/molchanie.html" class="card">
+                    <div class="card-number">12</div>
+                    <h3>Молчание</h3>
+                    <div class="card-description">Тишина как источник силы. Практика внутренней тишины и ее влияние на психику и здоровье.</div>
+                    <div class="card-line"></div>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Футер -->
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+            <div class="contact-phone">
+                <a href="tel:+89224477682">8 (922) 447-76-82</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПРОФИЛЯ -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">×</span>
+            <h2><span>MORPHO</span> / Вход</h2>
+            
+            <div id="loginForm">
+                <input type="text" class="modal-input" id="loginName" placeholder="Имя" value="Гость">
+                <input type="email" class="modal-input" id="loginEmail" placeholder="Email">
+                <button class="modal-btn" onclick="loginUser()">ВОЙТИ</button>
+                <div class="modal-switch">
+                    Нет аккаунта? <span onclick="showRegister()">Зарегистрироваться</span>
+                </div>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <input type="text" class="modal-input" id="regName" placeholder="Имя">
+                <input type="email" class="modal-input" id="regEmail" placeholder="Email">
+                <input type="password" class="modal-input" id="regPassword" placeholder="Пароль">
+                <button class="modal-btn" onclick="registerUser()">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+                <div class="modal-switch">
+                    Уже есть аккаунт? <span onclick="showLogin()">Войти</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО С ПРАЙС-ЛИСТОМ PREMIUM -->
+    <div class="premium-modal" id="premiumModal">
+        <div class="premium-modal-content">
+            <span class="premium-modal-close" onclick="closePremiumModal()">×</span>
+            
+            <h2 class="premium-modal-title">MORPHO <span>PREMIUM</span></h2>
+            <p class="premium-modal-subtitle">Полный доступ ко всем материалам и персональным рекомендациям</p>
+            
+            <div class="pricing-grid">
+                <!-- Пробный месяц -->
+                <div class="pricing-card" onclick="selectPlan('trial')">
+                    <div class="pricing-badge">Пробный</div>
+                    <div class="pricing-price">150 ₽</div>
+                    <div class="pricing-period">за 1 месяц</div>
+                    <ul class="pricing-features">
+                        <li>Доступ ко всем статьям</li>
+                        <li>Базовые калькуляторы</li>
+                        <li>Ограниченный функционал</li>
+                    </ul>
+                </div>
+                
+                <!-- Базовый месяц (популярный) -->
+                <div class="pricing-card popular" onclick="selectPlan('month')">
+                    <div class="pricing-badge">Популярный</div>
+                    <div class="pricing-price">250 ₽</div>
+                    <div class="pricing-period">за 1 месяц</div>
+                    <ul class="pricing-features">
+                        <li>Полный доступ ко всем материалам</li>
+                        <li>Все калькуляторы без ограничений</li>
+                        <li>Персональные рекомендации</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                </div>
+                
+                <!-- Полгода -->
+                <div class="pricing-card" onclick="selectPlan('halfyear')">
+                    <div class="pricing-badge">Экономия 25%</div>
+                    <div class="pricing-price">1 550 ₽</div>
+                    <div class="pricing-period">за 6 месяцев</div>
+                    <ul class="pricing-features">
+                        <li>Все преимущества Premium</li>
+                        <li>Детальный анализ прогресса</li>
+                        <li>Расширенная статистика</li>
+                        <li>Экспорт данных</li>
+                    </ul>
+                    <div class="pricing-save">Экономия 450 ₽</div>
+                </div>
+                
+                <!-- Год -->
+                <div class="pricing-card" onclick="selectPlan('year')">
+                    <div class="pricing-badge">Макс. выгода</div>
+                    <div class="pricing-price">5 500 ₽</div>
+                    <div class="pricing-period">за 12 месяцев</div>
+                    <ul class="pricing-features">
+                        <li>Все преимущества Premium</li>
+                        <li>VIP-поддержка 24/7</li>
+                        <li>Индивидуальные консультации</li>
+                        <li>Ранний доступ к новым функциям</li>
+                    </ul>
+                    <div class="pricing-save">Экономия 2 500 ₽</div>
+                </div>
+            </div>
+            
+            <!-- Блок с Telegram -->
+            <div class="telegram-payment">
+                <p class="telegram-payment-text">Для оформления подписки напишите в Telegram</p>
+                <a href="https://t.me/Grerkik" class="telegram-payment-btn" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.51l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.21-3.07 5.58-5.04c.24-.21-.054-.33-.37-.12l-6.89 4.34-2.96-.98c-.64-.2-.65-.64.14-.95l11.57-4.46c.53-.19 1 .12.82.94z"/>
+                    </svg>
+                    @Grerkik
+                </a>
+                <p class="telegram-payment-hint">После оплаты вы получите доступ к PREMIUM в течение 5 минут</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===================================
+        // ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ И ТАЙМЕР
+        // ===================================
+        
+        let userData = JSON.parse(localStorage.getItem('morphoUser')) || {
+            name: 'Гость',
+            email: '',
+            avatar: 'Г',
+            timeSpent: 0,
+            lastVisit: Date.now(),
+            isAuthenticated: false
+        };
+        
+        function updateProfileDisplay() {
+            document.getElementById('profileName').textContent = userData.name || 'Гость';
+            document.getElementById('profileAvatar').textContent = (userData.name || 'Г').charAt(0).toUpperCase();
+        }
+        
+        updateProfileDisplay();
+        
+        let startTime = Date.now();
+        let totalTime = userData.timeSpent || 0;
+        
+        function updateTimer() {
+            const sessionTime = Math.floor((Date.now() - startTime) / 60000);
+            const totalMinutes = totalTime + sessionTime;
+            
+            let timeString = totalMinutes < 60 ? `${totalMinutes} мин` : `${Math.floor(totalMinutes/60)} ч ${totalMinutes%60} мин`;
+            document.getElementById('profileTime').textContent = `на сайте ${timeString}`;
+            
+            if (sessionTime > 0 && sessionTime % 1 === 0) {
+                userData.timeSpent = totalMinutes;
+                localStorage.setItem('morphoUser', JSON.stringify(userData));
+            }
+        }
+        
+        setInterval(updateTimer, 10000);
+        updateTimer();
+
+        // ===================================
+        // МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ
+        // ===================================
+        
+        function openProfileModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+        
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+        
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+        }
+        
+        function loginUser() {
+            const name = document.getElementById('loginName').value || 'Гость';
+            const email = document.getElementById('loginEmail').value;
+            
+            if (!email) {
+                alert('Введите email');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('morphoUsers')) || [];
+            const user = users.find(u => u.email === email);
+            
+            if (user) {
+                userData = { ...user, timeSpent: userData.timeSpent, isAuthenticated: true };
+            } else {
+                userData = {
+                    name: name,
+                    email: email,
+                    avatar: name.charAt(0).toUpperCase(),
+                    timeSpent: userData.timeSpent,
+                    isAuthenticated: true
+                };
+                users.push(userData);
+                localStorage.setItem('morphoUsers', JSON.stringify(users));
+            }
+            
+            localStorage.setItem('morphoUser', JSON.stringify(userData));
+            updateProfileDisplay();
+            closeModal();
+            alert(`Добро пожаловать, ${userData.name}!`);
+        }
+        
+        function registerUser() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            if (!name || !email || !password) {
+                alert('Заполните все поля');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('morphoUsers')) || [];
+            if (users.find(u => u.email === email)) {
+                alert('Пользователь с таким email уже существует');
+                return;
+            }
+            
+            const newUser = {
+                name: name,
+                email: email,
+                password: password,
+                avatar: name.charAt(0).toUpperCase(),
+                timeSpent: userData.timeSpent,
+                isAuthenticated: true,
+                registeredAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('morphoUsers', JSON.stringify(users));
+            
+            userData = newUser;
+            localStorage.setItem('morphoUser', JSON.stringify(userData));
+            
+            updateProfileDisplay();
+            closeModal();
+            alert(`Регистрация успешна! Добро пожаловать, ${name}!`);
+        }
+
+        window.addEventListener('click', (e) => {
+            const authModal = document.getElementById('authModal');
+            if (e.target === authModal) {
+                closeModal();
+            }
+        });
+
+        // ===================================
+        // PREMIUM
+        // ===================================
+        
+        function openPremiumModal() {
+            document.getElementById('premiumModal').classList.add('active');
+        }
+
+        function closePremiumModal() {
+            document.getElementById('premiumModal').classList.remove('active');
+        }
+
+        function selectPlan(plan) {
+            const cards = document.querySelectorAll('.pricing-card');
+            cards.forEach(card => {
+                card.style.borderColor = 'rgba(93, 123, 156, 0.2)';
+                card.style.background = 'rgba(8, 16, 24, 0.6)';
+            });
+            
+            const selectedCard = event.currentTarget;
+            selectedCard.style.borderColor = '#5d7b9c';
+            selectedCard.style.background = 'rgba(93, 123, 156, 0.15)';
+            
+            document.querySelector('.telegram-payment').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('premiumModal');
+            if (e.target === modal) {
+                closePremiumModal();
+            }
+        });
+
+        // ===================================
+        // ЖИВЫЕ БУКВЫ
+        // ===================================
+        
+        const letters = document.querySelectorAll('.letter');
+        const logo = document.getElementById('logo');
+        let targets = [], currents = [];
+        
+        letters.forEach((_, i) => {
+            targets[i] = { x: 0, y: 0, rotate: 0, scale: 1 };
+            currents[i] = { x: 0, y: 0, rotate: 0, scale: 1 };
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            const logoRect = logo.getBoundingClientRect();
+            const logoCenterX = logoRect.left + logoRect.width / 2;
+            const logoCenterY = logoRect.top + logoRect.height / 2;
+            const distToLogo = Math.hypot(e.clientX - logoCenterX, e.clientY - logoCenterY);
+            
+            if (distToLogo < 500) {
+                const intensity = 1 - (distToLogo / 500);
+                letters.forEach((letter, i) => {
+                    const rect = letter.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    const dx = e.clientX - centerX;
+                    const dy = e.clientY - centerY;
+                    const dist = Math.hypot(dx, dy);
+                    
+                    if (dist < 200) {
+                        const force = (1 - dist / 200) * intensity * 2.5;
+                        targets[i].x = dx * force * 0.15;
+                        targets[i].y = dy * force * 0.15;
+                        targets[i].rotate = dx * 0.08 * force;
+                        targets[i].scale = 1 + force * 0.3;
+                        letter.style.textShadow = `0 0 ${25 * force}px #5d7b9c`;
+                    } else {
+                        targets[i].x = targets[i].y = targets[i].rotate = 0;
+                        targets[i].scale = 1;
+                        letter.style.textShadow = '';
+                    }
+                });
+            } else {
+                letters.forEach((_, i) => {
+                    targets[i].x = targets[i].y = targets[i].rotate = 0;
+                    targets[i].scale = 1;
+                    letters[i].style.textShadow = '';
+                });
+            }
+        });
+        
+        function animate() {
+            letters.forEach((letter, i) => {
+                currents[i].x += (targets[i].x - currents[i].x) * 0.1;
+                currents[i].y += (targets[i].y - currents[i].y) * 0.1;
+                currents[i].rotate += (targets[i].rotate - currents[i].rotate) * 0.1;
+                currents[i].scale += (targets[i].scale - currents[i].scale) * 0.1;
+                letter.style.transform = `translate(${currents[i].x}px, ${currents[i].y}px) rotate(${currents[i].rotate}deg) scale(${currents[i].scale})`;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ===================================
+        // ФОНОВЫЕ ЧАСТИЦЫ
+        // ===================================
+        
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
